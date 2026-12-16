@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Nitol Customer — নিটল কাস্টমার</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9f0ee; --card:#ffffff; --card2:#f2f7f5; --ink:#14211e; --muted:#5d6f6a;
+    --line:#d7e2de; --teal:#0b6e5d; --teal-dark:#084f43; --navy:#123a4a; --amber:#e8a317;
+    --red:#c62828; --red-bg:#fdecec; --amber-bg:#fdf3d7; --green-bg:#e2f2ec; --gray-bg:#e8edeb;
+    --shadow:0 2px 10px rgba(10,50,42,.08); --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1514; --card:#17211f; --card2:#1d2926; --ink:#e8f1ee; --muted:#9db3ac;
+      --line:#2a3a36; --teal:#2ea88d; --teal-dark:#0b6e5d; --navy:#1b4a5e; --amber:#f0b93e;
+      --red:#ff8a80; --red-bg:#3a1d1d; --amber-bg:#3a3013; --green-bg:#14332a; --gray-bg:#24302d;
+      --shadow:0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+    padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:40px}
+  input,select,textarea{min-height:44px}
+  a{color:inherit}
+  .wrap{max-width:920px;margin:0 auto;padding:0 14px}
+
+  /* ---------- Dashboard ---------- */
+  .hero{
+    background:linear-gradient(135deg,var(--teal-dark),var(--navy));
+    color:#fff;padding:20px 0 18px;border-radius:0 0 24px 24px;
+  }
+  .hero h1{margin:0;font-size:1.45rem;line-height:1.25;font-weight:700}
+  .hero .sub{margin:4px 0 0;opacity:.85;font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;text-align:center}
+  .stat .num{font-size:1.7rem;font-weight:700;line-height:1.1}
+  .stat .lbl{font-size:.85rem;opacity:.9}
+  .stat.alert .num{color:#ffd54f}
+  .insight{margin-top:12px;background:rgba(0,0,0,.22);border-radius:12px;padding:9px 12px;font-size:.95rem;line-height:1.45}
+  .insight b{color:#ffd54f}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .search-row{display:flex;gap:8px}
+  .search-box{flex:1;position:relative}
+  .search-box input{
+    width:100%;padding:10px 14px 10px 40px;border:1px solid var(--line);border-radius:999px;
+    background:var(--card);font-size:1rem;outline:none;
+  }
+  .search-box input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--green-bg)}
+  .search-box .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .sort-sel{
+    border:1px solid var(--line);border-radius:999px;background:var(--card);padding:8px 10px;font-size:.92rem;max-width:42vw;
+  }
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;
+    font-size:.93rem;font-weight:600;color:var(--muted);
+  }
+  .chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip .cnt{opacity:.8;font-weight:500}
+
+  /* ---------- Cards ---------- */
+  .list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:700px){.list{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:10px;
+  }
+  .card.overdue{border-color:var(--red);box-shadow:0 0 0 1px var(--red),var(--shadow)}
+  .card-head{display:flex;gap:12px;align-items:flex-start}
+  .avatar{
+    width:48px;height:48px;border-radius:50%;flex:0 0 48px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:1.15rem;
+  }
+  .card-title{flex:1;min-width:0}
+  .name{font-size:1.12rem;font-weight:700;line-height:1.3;word-break:break-word}
+  .tag{
+    display:inline-block;vertical-align:2px;margin-left:6px;font-size:.72rem;font-weight:700;
+    background:var(--amber-bg);color:#8a6408;border:1px solid var(--amber);border-radius:999px;padding:0 8px;line-height:1.7;
+  }
+  @media (prefers-color-scheme: dark){.tag{color:var(--amber)}}
+  .meta{color:var(--muted);font-size:.92rem;line-height:1.45;word-break:break-word}
+  .car-badge{
+    flex:0 0 auto;text-align:center;background:var(--green-bg);border-radius:12px;padding:6px 10px;min-width:62px;
+  }
+  .car-badge .n{font-size:1.25rem;font-weight:700;line-height:1.1;color:var(--teal)}
+  .car-badge .t{font-size:.75rem;color:var(--muted)}
+  .summary{font-size:.95rem;line-height:1.5;background:var(--card2);border-radius:10px;padding:8px 11px}
+  .mech-line{font-size:.93rem;line-height:1.55;color:var(--muted);word-break:break-word}
+  .mech-line b{color:var(--ink)}
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{font-size:.85rem;font-weight:600;border-radius:999px;padding:4px 11px;line-height:1.6}
+  .pill.red{background:var(--red-bg);color:var(--red)}
+  .pill.amber{background:var(--amber-bg);color:#8a6408}
+  @media (prefers-color-scheme: dark){.pill.amber{color:var(--amber)}}
+  .pill.green{background:var(--green-bg);color:var(--teal)}
+  .pill.gray{background:var(--gray-bg);color:var(--muted)}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+  .btn{
+    border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:9px 10px;
+    font-weight:600;font-size:.95rem;text-align:center;text-decoration:none;
+    display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.call{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.wa{background:#1faa55;border-color:#1faa55;color:#fff}
+  .btn.danger{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+  .btn.ghost{background:transparent}
+  .btn.wide{grid-column:1/-1}
+
+  .empty{
+    margin-top:18px;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+    padding:34px 20px;text-align:center;color:var(--muted);
+  }
+  .empty .big{font-size:2.2rem;line-height:1}
+  .empty p{margin:10px 0 16px;line-height:1.55}
+
+  /* ---------- Card / List view toggle + Excel-style table ---------- */
+  .view-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .view-toggle{
+    display:flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:4px;gap:4px;box-shadow:var(--shadow);
+  }
+  .view-toggle button{
+    border:none;background:transparent;border-radius:999px;padding:8px 14px;
+    font-weight:700;color:var(--muted);min-height:40px;font-size:.96rem;
+  }
+  .view-toggle button.active{background:var(--teal);color:#fff}
+  .view-hint{color:var(--muted);font-size:.9rem}
+  .btn.edit{background:var(--green-bg);border-color:var(--teal);color:var(--teal)}
+  .list-view{
+    margin-top:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .list-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:12px 14px;border-bottom:1px solid var(--line);
+  }
+  .list-head .ttl{font-weight:700;font-size:1.02rem}
+  .list-head .sub{color:var(--muted);font-size:.88rem;margin-top:1px}
+  .list-head .btn{flex:0 0 auto;padding-left:18px;padding-right:18px}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.cust-table{width:100%;border-collapse:collapse;min-width:760px;font-size:.93rem}
+  table.cust-table th{
+    background:var(--teal-dark);color:#fff;text-align:left;font-weight:700;
+    padding:10px 12px;line-height:1.35;
+  }
+  table.cust-table td{
+    padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;
+  }
+  table.cust-table tbody tr{cursor:pointer}
+  table.cust-table tbody tr:nth-child(even){background:var(--card2)}
+  table.cust-table tbody tr:active{background:var(--green-bg)}
+  table.cust-table th.serial,table.cust-table td.serial{text-align:center;width:66px}
+  table.cust-table td.serial{color:var(--muted);font-weight:700}
+  table.cust-table th.cars,table.cust-table td.cars{text-align:center;width:104px}
+  @media(max-width:560px){
+    table.cust-table{min-width:0;font-size:.79rem;table-layout:fixed}
+    table.cust-table th,table.cust-table td{padding:8px 4px;word-break:break-word;overflow-wrap:anywhere}
+    table.cust-table th{font-size:.74rem;line-height:1.3}
+    table.cust-table th.serial,table.cust-table td.serial{width:9%}
+    table.cust-table th:nth-child(2){width:17%}
+    table.cust-table th:nth-child(3){width:20%}
+    table.cust-table th.cars,table.cust-table td.cars{width:11%}
+    table.cust-table th:nth-child(5){width:13%}
+    table.cust-table th:nth-child(6),table.cust-table th:nth-child(7){width:15%}
+    table.cust-table .tag{display:none}
+    table.cust-table .phone-link{font-size:.76rem;white-space:normal;word-break:break-all}
+  }
+  table.cust-table td.cars{font-weight:700;color:var(--teal);font-size:1.05rem}
+  .row-name{
+    background:none;border:none;padding:0;min-height:0;font-weight:700;
+    text-align:left;color:inherit;line-height:1.35;
+  }
+  .phone-link{color:var(--teal);font-weight:600;text-decoration:none;white-space:nowrap}
+  .list-foot{padding:10px 14px;color:var(--muted);font-size:.88rem;line-height:1.5}
+  .group-rows{display:flex;flex-direction:column}
+  .group-row{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;
+    border:none;border-bottom:1px solid var(--line);padding:13px 14px;min-height:56px;
+  }
+  .group-row:nth-child(even){background:var(--card2)}
+  .group-row:active{background:var(--green-bg)}
+  .group-row .g-main{flex:1;min-width:0}
+  .group-row .g-name{font-weight:700;font-size:1.02rem;line-height:1.35;word-break:break-word}
+  .group-row .g-meta{color:var(--muted);font-size:.9rem;line-height:1.45}
+  .group-row .g-cars{text-align:center;background:var(--green-bg);border-radius:12px;padding:5px 10px;min-width:60px;flex:0 0 auto}
+  .group-row .g-cars .n{font-size:1.15rem;font-weight:700;line-height:1.1;color:var(--teal)}
+  .group-row .g-cars .t{font-size:.72rem;color:var(--muted)}
+  .group-row .g-chev{color:var(--muted);font-size:1.3rem;flex:0 0 auto}
+  .group-row.blank .g-name{color:var(--muted)}
+  .list-head .head-btns{display:flex;gap:8px;flex-wrap:wrap}
+  @media(max-width:560px){
+    table.cust-table.group-table th:nth-child(2){width:20%}
+    table.cust-table.group-table th:nth-child(3){width:23%}
+    table.cust-table.group-table th:nth-child(5){width:16%}
+    table.cust-table.group-table th:nth-child(6){width:19%}
+  }
+
+  /* ---------- Backup ---------- */
+  .backup{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .backup h2{margin:0 0 4px;font-size:1.05rem}
+  .backup p{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.5}
+  .backup .row{display:flex;gap:8px;flex-wrap:wrap}
+  .backup .btn{flex:1 1 140px}
+
+  /* ---------- Google Sync ---------- */
+  .sync{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .sync h2{margin:0 0 4px;font-size:1.05rem}
+  .sync p{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.55}
+  .sync .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .sync .btn{flex:1 1 150px}
+  .sync-status{display:flex;align-items:center;gap:9px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.94rem;line-height:1.45}
+  .sync-dot{width:11px;height:11px;border-radius:50%;background:#9aa7a2;flex:0 0 11px}
+  .sync-dot.on{background:#1faa55}
+  .sync-dot.busy{background:var(--amber)}
+  .sync-dot.bad{background:var(--red)}
+  .sync label.f{margin-top:12px}
+  .sync-steps{margin-top:12px;background:var(--amber-bg);border:1px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:.93rem;line-height:1.6}
+  .sync-steps h3{margin:0 0 6px;font-size:1rem}
+  .sync-steps ol{margin:6px 0;padding-left:22px}
+  .sync-steps li{margin:4px 0}
+  .sync-steps code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:.86em;word-break:break-all}
+  .sync-note{margin-top:10px;font-size:.9rem;line-height:1.55;color:var(--muted)}
+  .conflict-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  @media(max-width:460px){.conflict-compare{grid-template-columns:1fr}}
+  .conflict-box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;line-height:1.55;font-size:.93rem}
+  .conflict-box b{display:block;margin-bottom:3px}
+  .conflict-actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+
+  /* ---------- FAB ---------- */
+  .fab{
+    position:fixed;right:16px;z-index:40;border:none;border-radius:999px;
+    background:var(--amber);color:#231a02;font-weight:700;font-size:1.02rem;
+    padding:14px 22px;box-shadow:0 6px 20px rgba(0,0,0,.28);min-height:54px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .fab:active{transform:scale(.97)}
+
+  /* ---------- Modals / sheets ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(5,20,17,.55);z-index:60;display:none;
+    align-items:flex-end;justify-content:center;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    background:var(--card);width:100%;max-width:640px;max-height:94dvh;overflow-y:auto;
+    border-radius:22px 22px 0 0;padding:18px 18px calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    animation:up .22s ease;
+  }
+  @media(min-width:700px){
+    .overlay{align-items:center;padding:20px}
+    .sheet{border-radius:22px}
+  }
+  @keyframes up{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion: reduce){.sheet{animation:none}.btn:active,.fab:active{transform:none}}
+  .sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+  .sheet-head h2{margin:0;font-size:1.25rem;flex:1;line-height:1.35;word-break:break-word}
+  .x{
+    border:1px solid var(--line);background:var(--card2);border-radius:50%;width:40px;height:40px;
+    font-size:1.05rem;flex:0 0 40px;line-height:1;
+  }
+  label.f{display:block;margin-top:13px;font-weight:600;font-size:.95rem}
+  label.f .opt{color:var(--muted);font-weight:500;font-size:.85rem}
+  label.f input,label.f textarea{
+    display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:12px;background:var(--card2);font-size:1rem;font-weight:400;outline:none;
+  }
+  label.f input:focus,label.f textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--green-bg)}
+  label.f textarea{min-height:74px;resize:vertical}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:460px){.grid2{grid-template-columns:1fr}}
+  .form-actions{display:flex;gap:10px;margin-top:20px}
+  .form-actions .btn{flex:1}
+  .err{display:none;margin-top:12px;background:var(--red-bg);color:var(--red);border-radius:10px;padding:9px 12px;font-size:.93rem}
+  .err.show{display:block}
+
+  .quick-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .qchip{
+    border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;
+    font-size:.88rem;font-weight:600;color:var(--teal);min-height:38px;
+  }
+  .suggest{
+    margin-top:14px;background:var(--green-bg);border-radius:12px;padding:10px 13px;font-size:.94rem;line-height:1.55;
+  }
+  .history{margin-top:18px}
+  .history h3{margin:0 0 10px;font-size:1.05rem}
+  .entry{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:10px;background:var(--card2)}
+  .entry .when{font-weight:700}
+  .entry .note{margin-top:3px;line-height:1.55;word-break:break-word;white-space:pre-wrap}
+  .entry .next{margin-top:6px}
+  .entry .row{display:flex;gap:8px;margin-top:10px}
+  .entry .btn{min-height:40px;padding:6px 12px;font-size:.9rem;flex:1}
+  .detail-info{line-height:1.6;font-size:.98rem}
+  .detail-info .row{display:flex;gap:8px;margin-top:12px}
+  .detail-info .row .btn{flex:1}
+
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(20px);z-index:90;
+    background:#10201c;color:#eafff6;border-radius:999px;padding:11px 20px;font-weight:600;
+    opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;
+    bottom:calc(88px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    box-shadow:0 8px 24px rgba(0,0,0,.3);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  .confirm-text{line-height:1.6;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Nitol Customer</h1>
+    <p class="sub"><strong>নিটল কাস্টমার</strong> — কার সাথে কবে কথা হলো, কার কয়টা গাড়ি, সব এক জায়গায়।</p>
+    <div class="stats">
+      <div class="stat"><div class="num" id="stCustomers">০</div><div class="lbl">মোট কাস্টমার</div></div>
+      <div class="stat"><div class="num" id="stCars">০</div><div class="lbl">মোট গাড়ি</div></div>
+      <div class="stat" id="stTodayBox"><div class="num" id="stToday">০</div><div class="lbl">আজকের follow-up</div></div>
+    </div>
+    <div class="insight" id="insight"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <div class="search-row">
+      <div class="search-box">
+        <span class="ico" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="নাম, ফোন, এলাকা, মেকানিক বা রিটেইলার খুঁজুন…" aria-label="কাস্টমার খুঁজুন">
+      </div>
+      <select id="sort" class="sort-sel" aria-label="সাজানোর নিয়ম">
+        <option value="recent">শেষ যোগাযোগ অনুযায়ী</option>
+        <option value="name">নাম অনুযায়ী</option>
+        <option value="cars">গাড়ির সংখ্যা অনুযায়ী</option>
+        <option value="follow">Follow-up অনুযায়ী</option>
+      </select>
+    </div>
+    <div class="chips" id="filters" role="group" aria-label="ফিল্টার">
+      <button class="chip active" data-filter="all">সবাই <span class="cnt" data-cnt="all"></span></button>
+      <button class="chip" data-filter="today">আজ follow-up <span class="cnt" data-cnt="today"></span></button>
+      <button class="chip" data-filter="overdue">Follow-up বাকি <span class="cnt" data-cnt="overdue"></span></button>
+      <button class="chip" data-filter="big">বেশি গাড়ি (৫+) <span class="cnt" data-cnt="big"></span></button>
+    </div>
+    <div class="view-row">
+      <div class="view-toggle" role="group" aria-label="দেখার ধরন বেছে নিন">
+        <button id="viewCardBtn" class="active" aria-pressed="true">🗂 কার্ড</button>
+        <button id="viewListBtn" aria-pressed="false">📋 লিস্ট</button>
+        <button id="viewMechanicBtn" aria-pressed="false">🔧 মেকানিক লিস্ট</button>
+        <button id="viewRetailerBtn" aria-pressed="false">🏪 রিটেইলার লিস্ট</button>
+      </div>
+      <span class="view-hint">লিস্টে Excel-এর মতো টেবিল, আর মেকানিক / রিটেইলার লিস্টে কার কাছে কতজন কাস্টমার ও কত গাড়ি — সব দেখা যাবে।</span>
+    </div>
+  </div>
+
+  <section class="list" id="list" aria-live="polite"></section>
+
+  <section class="list-view" id="listView" hidden aria-label="কাস্টমারের লিস্ট">
+    <div class="list-head">
+      <div>
+        <div class="ttl">📋 কাস্টমার লিস্ট</div>
+        <div class="sub" id="listSummary"></div>
+      </div>
+      <button class="btn primary" id="excelDownload">⬇ Excel Download</button>
+    </div>
+    <div class="table-wrap">
+      <table class="cust-table">
+        <thead>
+          <tr>
+            <th class="serial">সিরিয়াল</th>
+            <th>কাস্টমার নাম</th>
+            <th>কন্টাক্ট</th>
+            <th class="cars">গাড়ির সংখ্যা</th>
+            <th>এলাকা</th>
+            <th>মেকানিক</th>
+            <th>রিটেইলার</th>
+          </tr>
+        </thead>
+        <tbody id="listBody"></tbody>
+      </table>
+    </div>
+    <div class="list-foot">কোনো সারিতে চাপ দিলে সেই কাস্টমারের বিস্তারিত খুলবে। ফোন নম্বরে চাপ দিলে সরাসরি কল যাবে। উপরের <strong>Excel Download</strong> বোতামে এই লিস্টটাই Excel ফাইল হিসেবে নামবে।</div>
+  </section>
+  <section class="list-view" id="groupView" hidden aria-label="মেকানিক ও রিটেইলার লিস্ট">
+    <div class="list-head">
+      <div>
+        <div class="ttl" id="groupTitle"></div>
+        <div class="sub" id="groupSummary"></div>
+      </div>
+      <div class="head-btns">
+        <button class="btn" id="groupBack" hidden>← ফিরে যান</button>
+        <button class="btn primary" id="groupExcel" hidden>⬇ Excel Download</button>
+      </div>
+    </div>
+    <div id="groupBody"></div>
+    <div class="list-foot" id="groupFoot"></div>
+  </section>
+  <div class="empty" id="empty" hidden>
+    <div class="big" aria-hidden="true">📒</div>
+    <p id="emptyText">এখনো কোনো কাস্টমার নেই।<br>প্রথম কাস্টমারের নাম আর ফোন নম্বর যোগ করুন।</p>
+    <button class="btn primary" id="emptyAdd" style="margin:0 auto;padding-left:26px;padding-right:26px">＋ নতুন কাস্টমার যোগ করুন</button>
+  </div>
+
+  <section class="sync" id="syncSection">
+    <h2>☁️ Google Sync (Google Drive)</h2>
+    <p>Google Drive-এর সাথে connect করলে কাস্টমারের তথ্য আপনার নিজের Google Drive-এর গোপন app ফোল্ডারে (<code>nitol-customer-data.json</code>) sync হবে। পরে অন্য ফোন বা browser-এ একই Google account দিয়ে connect করলে আগের তথ্য ফিরিয়ে আনা যাবে। Connect থাকা অবস্থায় প্রতিটি পরিবর্তনের পর নিজে থেকেই sync হবে।</p>
+    <div class="sync-status" role="status">
+      <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
+      <span id="syncStatusText">Google Drive এখনো connect করা হয়নি।</span>
+    </div>
+    <label class="f">Google OAuth Client ID
+      <input id="googleClientId" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+        placeholder="যেমন: 1234567890-xxxx.apps.googleusercontent.com">
+    </label>
+    <p class="sync-note">Client ID এই ফোনেই সংরক্ষিত থাকবে। এটা গোপন তথ্য নয় — তবে <strong>Client Secret কখনো এখানে দেবেন না</strong>, সেটা লাগবেও না।</p>
+    <div class="row">
+      <button class="btn primary" id="googleConnect">Google দিয়ে Connect করুন</button>
+      <button class="btn" id="googleSyncNow" hidden>এখনই Sync করুন</button>
+      <button class="btn" id="googleRestore" hidden>Drive থেকে ফিরিয়ে আনো</button>
+      <button class="btn danger" id="googleDisconnect" hidden>Disconnect করুন</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="shareToDrive">Drive-এ backup পাঠাও</button>
+      <button class="btn ghost" id="syncHelpToggle" aria-expanded="false">Client ID কিভাবে বানাবেন?</button>
+    </div>
+    <div class="sync-steps" id="syncHelp" hidden>
+      <h3>নিজের Google Cloud project থেকে Client ID বানানোর নিয়ম</h3>
+      <ol>
+        <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>-এ গিয়ে একটি নতুন <strong>project</strong> তৈরি করুন।</li>
+        <li><strong>APIs &amp; Services → Library</strong>-তে গিয়ে <strong>Google Drive API</strong> খুঁজে <strong>Enable</strong> করুন।</li>
+        <li><strong>APIs &amp; Services → OAuth consent screen</strong>-এ app-এর নাম ও নিজের email দিয়ে consent screen সাজান। App “Testing” অবস্থায় থাকলে <strong>Test users</strong>-এ নিজের Gmail ঠিকানা যোগ করুন।</li>
+        <li><strong>APIs &amp; Services → Credentials → Create Credentials → OAuth client ID</strong> বেছে নিন, ধরন দিন <strong>Web application</strong>।</li>
+        <li><strong>Authorized JavaScript origins</strong>-এ এই app যে <strong>https website/domain</strong> থেকে চলবে তার origin যোগ করুন — শুধু origin, শেষে কোনো path নয় (যেমন <code>https://example.com</code>)। নিজের কম্পিউটারে পরীক্ষার জন্য <code>http://localhost:8080</code>-এর মতো localhost origin-ও যোগ করা যায়।</li>
+        <li>তৈরি হওয়া <strong>Client ID</strong> কপি করে উপরের ঘরে বসান, তারপর <strong>“Google দিয়ে Connect করুন”</strong> চাপুন এবং নিজের Google account বেছে অনুমতি দিন।</li>
+      </ol>
+      <p><strong>APK নিয়ে জরুরি কথা:</strong> Android APK-র ভেতরের WebView সাধারণত <code>file://</code> origin থেকে চলে, আর Google সেই origin-এ এই web login (Google Identity Services) চলতে দেয় না — embedded WebView-তে Google sign-in block-ও হতে পারে। তাই APK-র ভেতরে সত্যিকারের এক-ট্যাপ Google login চালু করতে <strong>native Google Sign-In</strong> (Android OAuth client: app-এর package name + SHA-1 fingerprint) আর আপনার নিজের Google Cloud / Firebase project setup লাগবে।</p>
+      <p>ততদিন APK-তে নিরাপদ বিকল্প হলো নিচের <strong>ব্যাকআপ</strong> অংশ থেকে ফাইল নামিয়ে রাখা, অথবা উপরের <strong>“Drive-এ backup পাঠাও”</strong> চেপে share sheet থেকে Google Drive বেছে নেওয়া। নতুন ফোনে সেই ফাইল <strong>“ব্যাকআপ ফিরিয়ে আনুন”</strong> দিয়ে import করলেই আগের তথ্য চলে আসবে।</p>
+    </div>
+  </section>
+
+  <section class="backup">
+    <h2>ব্যাকআপ</h2>
+    <p>তথ্য এই ফোনে সংরক্ষিত থাকে, আর Google Sync চালু থাকলে আপনার Google Drive-এও যায়। তবু মাঝে মাঝে ব্যাকআপ ফাইল নামিয়ে রাখুন — ফোন বদলালে বা অ্যাপ মুছে গেলে সেই ফাইল থেকে সব ফিরিয়ে আনা যাবে।</p>
+    <div class="row">
+      <button class="btn" id="exportJson">⬇ ব্যাকআপ (JSON)</button>
+      <button class="btn" id="exportCsv">⬇ তালিকা (CSV / Excel)</button>
+      <button class="btn" id="importBtn">⬆ ব্যাকআপ ফিরিয়ে আনুন</button>
+      <button class="btn danger" id="clearSamples" hidden>নমুনা কাস্টমার মুছুন</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </section>
+</main>
+
+<button class="fab" id="fab">＋ নতুন কাস্টমার</button>
+
+<!-- Customer add / edit -->
+<div class="overlay" id="customerOverlay" role="dialog" aria-modal="true" aria-labelledby="customerFormTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="customerFormTitle">নতুন কাস্টমার</h2>
+      <button class="x" data-close aria-label="বন্ধ করুন">✕</button>
+    </div>
+    <form id="customerForm" novalidate>
+      <label class="f">কাস্টমারের নাম *
+        <input id="fName" type="text" autocomplete="name" placeholder="যেমন: মোঃ রহিম উদ্দিন">
+      </label>
+      <label class="f">ফোন নম্বর *
+        <input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="যেমন: 01712345678">
+      </label>
+      <div class="grid2">
+        <label class="f">গাড়ির সংখ্যা
+          <input id="fCars" type="number" min="0" max="999" step="1" inputmode="numeric" value="1">
+        </label>
+        <label class="f">গাড়ির ধরন / মডেল <span class="opt">(ঐচ্ছিক)</span>
+          <input id="fType" type="text" placeholder="যেমন: Tata ট্রাক, পিকআপ">
+        </label>
+      </div>
+      <label class="f">ঠিকানা / এলাকা <span class="opt">(ঐচ্ছিক)</span>
+        <input id="fArea" type="text" placeholder="যেমন: গাজীপুর, টঙ্গী">
+      </label>
+      <div class="grid2">
+        <label class="f">মেকানিক <span class="opt">(ঐচ্ছিক)</span>
+          <input id="fMechanic" type="text" placeholder="কোন মেকানিকের কাছে কাজ করায় — যেমন: জসিম মেকানিক">
+        </label>
+        <label class="f">রিটেইলার <span class="opt">(ঐচ্ছিক)</span>
+          <input id="fRetailer" type="text" placeholder="কোন দোকান থেকে পার্টস কেনে — যেমন: মেসার্স আলম অটো">
+        </label>
+      </div>
+      <label class="f">নোট <span class="opt">(ঐচ্ছিক)</span>
+        <textarea id="fNote" placeholder="কাস্টমার সম্পর্কে মনে রাখার মতো কিছু…"></textarea>
+      </label>
+      <div class="err" id="customerErr"></div>
+      <div class="form-actions">
+        <button type="button" class="btn ghost" data-close>বাতিল</button>
+        <button type="submit" class="btn primary" id="customerSave">সংরক্ষণ করুন</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Customer detail + contact log -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailName">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="detailName"></h2>
+      <button class="x" data-close aria-label="বন্ধ করুন">✕</button>
+    </div>
+    <div class="detail-info" id="detailInfo"></div>
+
+    <div class="suggest" id="suggestBox"></div>
+
+    <form id="contactForm" novalidate>
+      <h3 style="margin:20px 0 0" id="contactFormTitle">যোগাযোগ যোগ করুন</h3>
+      <div class="grid2">
+        <label class="f">কবে কথা হয়েছে
+          <input id="cDate" type="date">
+        </label>
+        <label class="f">পরবর্তী follow-up <span class="opt">(ঐচ্ছিক)</span>
+          <input id="cNext" type="date">
+        </label>
+      </div>
+      <div class="quick-chips" aria-label="Follow-up তারিখ দ্রুত বসান">
+        <button type="button" class="qchip" data-next-days="3">Follow-up: ৩ দিন পর</button>
+        <button type="button" class="qchip" data-next-days="7">৭ দিন পর</button>
+        <button type="button" class="qchip" data-next-days="15">১৫ দিন পর</button>
+        <button type="button" class="qchip" data-next-days="30">১ মাস পর</button>
+      </div>
+      <label class="f">কী কথা হলো
+        <textarea id="cNote" placeholder="যেমন: পার্টসের দাম জানতে চেয়েছেন, কাল আবার কল করতে বলেছেন…"></textarea>
+      </label>
+      <div class="quick-chips" aria-label="দ্রুত নোট">
+        <button type="button" class="qchip" data-note-chip="দাম জানতে চেয়েছেন">দাম জানতে চেয়েছেন</button>
+        <button type="button" class="qchip" data-note-chip="পার্টস লাগবে">পার্টস লাগবে</button>
+        <button type="button" class="qchip" data-note-chip="পরে কল করতে বলেছেন">পরে কল করতে বলেছেন</button>
+        <button type="button" class="qchip" data-note-chip="অর্ডার করেছেন">অর্ডার করেছেন</button>
+      </div>
+      <div class="err" id="contactErr"></div>
+      <div class="form-actions">
+        <button type="button" class="btn ghost" id="contactCancelEdit" hidden>সম্পাদনা বাতিল</button>
+        <button type="submit" class="btn primary" id="contactSave">যোগাযোগ সংরক্ষণ করুন</button>
+      </div>
+    </form>
+
+    <div class="history">
+      <h3>যোগাযোগের ইতিহাস</h3>
+      <div id="historyList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm -->
+<div class="overlay" id="confirmOverlay" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="sheet" style="max-width:460px">
+    <div class="sheet-head"><h2 id="confirmTitle">নিশ্চিত করুন</h2></div>
+    <p class="confirm-text" id="confirmText"></p>
+    <div class="form-actions">
+      <button class="btn ghost" id="confirmNo">না, থাক</button>
+      <button class="btn danger" id="confirmYes">হ্যাঁ, মুছে ফেলুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Google Sync conflict -->
+<div class="overlay" id="syncConflictOverlay" role="alertdialog" aria-modal="true" aria-labelledby="syncConflictTitle">
+  <div class="sheet" style="max-width:560px">
+    <div class="sheet-head"><h2 id="syncConflictTitle">কোন তথ্যটা রাখবেন?</h2></div>
+    <p class="confirm-text">এই ফোনের তথ্য আর Google Drive-এর তথ্য দুটোই বদলেছে, তাই নিজে থেকে কোনোটাই মুছে ফেলা হয়নি। কোনটা রাখবেন বেছে নিন — অন্যটা তার উপর লেখা হয়ে যাবে।</p>
+    <div class="conflict-compare">
+      <div class="conflict-box"><b>📱 এই ফোনের তথ্য</b><span id="conflictLocalInfo"></span></div>
+      <div class="conflict-box"><b>☁️ Google Drive-এর তথ্য</b><span id="conflictCloudInfo"></span></div>
+    </div>
+    <div class="conflict-actions">
+      <button class="btn primary" id="conflictUseCloud">Drive-এর তথ্য এই ফোনে আনো</button>
+      <button class="btn" id="conflictUseLocal">এই ফোনের তথ্য Drive-এ পাঠাও</button>
+      <button class="btn ghost" id="conflictCancel">এখন থাক, পরে সিদ্ধান্ত নেব</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function(){
+  "use strict";
+  var KEY = "customer-notepad-v1";
+  var CLIENT_ID_KEY = "nitol-google-client-id-v1";
+  var SYNC_META_KEY = "nitol-google-sync-meta-v1";
+  var DRIVE_FILE_NAME = "nitol-customer-data.json";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* Google Sync state — the access token lives only in memory, never saved. */
+  var syncMeta = { localUpdatedAt:"", baseUpdatedAt:"", lastSyncAt:"", fileId:"" };
+  try{
+    var metaRaw = localStorage.getItem(SYNC_META_KEY);
+    if(metaRaw) Object.assign(syncMeta, JSON.parse(metaRaw) || {});
+  }catch(e){}
+  var googleToken = "", googleTokenExpiry = 0, googleConnected = false;
+  var syncBusy = false, syncQueued = false, syncPaused = false, syncTimer = null;
+  var suppressAutoSync = true, pendingCloud = null; /* until initial data load finishes */
+  function persistSyncMeta(){
+    try{ localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)); }catch(e){}
+  }
+
+  /* ---------- helpers ---------- */
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  var BN = "০১২৩৪৫৬৭৮৯";
+  function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function toISO(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function todayISO(){ return toISO(new Date()); }
+  function addDays(iso, days){
+    var p = iso.split("-"), d = new Date(+p[0], +p[1]-1, +p[2]);
+    d.setDate(d.getDate() + days); return toISO(d);
+  }
+  function diffDays(fromISO, toIso){ /* to - from, in days */
+    var a = fromISO.split("-"), b = toIso.split("-");
+    return Math.round((Date.UTC(+b[0],+b[1]-1,+b[2]) - Date.UTC(+a[0],+a[1]-1,+a[2])) / 86400000);
+  }
+  function fmtDate(iso){
+    if(!iso) return "—";
+    var p = iso.split("-"), d = new Date(+p[0], +p[1]-1, +p[2]);
+    try{
+      return d.toLocaleDateString("bn-BD", {day:"numeric", month:"long", year:"numeric", weekday:"short"});
+    }catch(e){ return bn(iso); }
+  }
+  function relDay(iso){ /* relative to today */
+    if(!iso) return "";
+    var d = diffDays(todayISO(), iso);
+    if(d === 0) return "আজ";
+    if(d === 1) return "আগামীকাল";
+    if(d === -1) return "গতকাল";
+    if(d > 1) return bn(d) + " দিন পর";
+    return bn(-d) + " দিন আগে";
+  }
+  function waLink(phone){
+    var digits = String(phone).replace(/\D/g, "");
+    if(digits.indexOf("880") === 0) { /* already intl */ }
+    else if(digits.indexOf("0") === 0) digits = "88" + digits;
+    else if(digits.length === 10 && digits.charAt(0) === "1") digits = "880" + digits;
+    return "https://wa.me/" + digits;
+  }
+  var AV_COLORS = ["#0b6e5d","#123a4a","#8a5a00","#6a3fa0","#a03a5e","#2e6b30","#9a4a12","#3355aa"];
+  function avatarColor(name){
+    var h = 0; for(var i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i)) >>> 0;
+    return AV_COLORS[h % AV_COLORS.length];
+  }
+
+  /* ---------- data ---------- */
+  function seed(){
+    var t = todayISO();
+    return [
+      { id: uid(), sample:true, name:"রহিম উদ্দিন", phone:"01700000001", cars:6,
+        type:"Tata ট্রাক", area:"গাজীপুর", mechanic:"জসিম মেকানিক", retailer:"মেসার্স আলম অটো", note:"নিয়মিত পার্টস কেনেন, বড় কাস্টমার।",
+        contacts:[
+          { id:uid(), date:addDays(t,-2), note:"ইঞ্জিন পার্টসের দাম জানতে চেয়েছেন।", next:t },
+          { id:uid(), date:addDays(t,-16), note:"দোকানে এসেছিলেন, অর্ডার করেছেন।", next:addDays(t,-9) }
+        ]},
+      { id: uid(), sample:true, name:"করিম হোসেন", phone:"01800000002", cars:2,
+        type:"পিকআপ", area:"নারায়ণগঞ্জ", mechanic:"সেলিম মিস্ত্রি", retailer:"", note:"",
+        contacts:[
+          { id:uid(), date:addDays(t,-12), note:"পরে কল করতে বলেছেন।", next:addDays(t,-5) }
+        ]},
+      { id: uid(), sample:true, name:"সুমন আহমেদ", phone:"01900000003", cars:3,
+        type:"Tata পিকআপ", area:"টঙ্গী", mechanic:"", retailer:"", note:"নতুন কাস্টমার, পরিচিতের মাধ্যমে এসেছেন।",
+        contacts:[
+          { id:uid(), date:t, note:"আজ প্রথম কথা হয়েছে, পার্টস লাগবে বলেছেন।", next:addDays(t,3) }
+        ]}
+    ];
+  }
+  var customers;
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw === null){ customers = seed(); save(); }
+    else { customers = JSON.parse(raw); if(!Array.isArray(customers)) customers = []; }
+  }catch(e){ customers = seed(); }
+  suppressAutoSync = false;
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(customers)); }
+    catch(e){ toast("সংরক্ষণ করা যায়নি — ফোনের জায়গা শেষ হতে পারে"); }
+    if(!suppressAutoSync){
+      syncMeta.localUpdatedAt = new Date().toISOString();
+      persistSyncMeta();
+      scheduleAutoSync();
+    }
+  }
+
+  /* derived */
+  function sortedContacts(c){
+    return (c.contacts || []).slice().sort(function(a,b){
+      return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+    });
+  }
+  function lastContact(c){ var s = sortedContacts(c); return s.length ? s[0] : null; }
+  function nextFollow(c){ var l = lastContact(c); return l && l.next ? l.next : ""; }
+  function followState(c){
+    var n = nextFollow(c); if(!n) return "none";
+    var d = diffDays(todayISO(), n);
+    return d < 0 ? "overdue" : d === 0 ? "today" : "upcoming";
+  }
+  function summaryLine(c){
+    var parts = [];
+    parts.push(bn(c.cars || 0) + "টি গাড়ি" + (c.type ? " (" + c.type + ")" : ""));
+    var l = lastContact(c);
+    if(l) parts.push("শেষ কথা " + relDay(l.date));
+    else parts.push("এখনো কথা হয়নি");
+    var st = followState(c), n = nextFollow(c);
+    if(st === "overdue") parts.push("follow-up " + bn(-diffDays(todayISO(), n)) + " দিন পেরিয়ে গেছে");
+    else if(st === "today") parts.push("আজই follow-up করতে হবে");
+    else if(st === "upcoming") parts.push("পরবর্তী follow-up " + relDay(n));
+    return parts.join(" • ");
+  }
+
+  /* ---------- state ---------- */
+  var filter = "all", query = "", sortBy = "recent", viewMode = "card";
+  var groupDetail = null, currentGroups = [];
+  var editingCustomerId = null, detailId = null, editingContactId = null;
+  var confirmCallback = null;
+
+  function matchesFilter(c){
+    if(filter === "today") return followState(c) === "today";
+    if(filter === "overdue") return followState(c) === "overdue";
+    if(filter === "big") return (c.cars || 0) >= 5;
+    return true;
+  }
+  function matchesQuery(c){
+    if(!query) return true;
+    var q = query.toLowerCase();
+    return (c.name + " " + c.phone + " " + (c.area||"") + " " + (c.type||"") + " " + (c.mechanic||"") + " " + (c.retailer||"")).toLowerCase().indexOf(q) !== -1;
+  }
+  function visibleCustomers(){
+    var arr = customers.filter(function(c){ return matchesFilter(c) && matchesQuery(c); });
+    arr.sort(function(a,b){
+      if(sortBy === "name") return a.name.localeCompare(b.name, "bn");
+      if(sortBy === "cars") return (b.cars||0) - (a.cars||0);
+      if(sortBy === "follow"){
+        var na = nextFollow(a) || "9999-12-31", nb = nextFollow(b) || "9999-12-31";
+        return na < nb ? -1 : na > nb ? 1 : 0;
+      }
+      var la = lastContact(a), lb = lastContact(b);
+      var da = la ? la.date : "0000-00-00", db = lb ? lb.date : "0000-00-00";
+      return da < db ? 1 : da > db ? -1 : 0;
+    });
+    return arr;
+  }
+
+  /* ---------- mechanic / retailer grouping ---------- */
+  function groupKeyOf(v){
+    return String(v || "").trim().replace(/\s+/g, " ").toLowerCase();
+  }
+  function buildGroups(arr, field){
+    var map = {}, order = [];
+    arr.forEach(function(c){
+      var raw = String(c[field] || "").trim().replace(/\s+/g, " ");
+      var key = groupKeyOf(raw);
+      if(!map[key]){
+        map[key] = { key:key, name: raw || "— দেওয়া হয়নি", blank: !raw, customers:[], cars:0 };
+        order.push(map[key]);
+      }
+      map[key].customers.push(c);
+      map[key].cars += (+c.cars || 0);
+    });
+    order.sort(function(a,b){
+      if(a.blank !== b.blank) return a.blank ? 1 : -1; /* blank group always last */
+      if(b.cars !== a.cars) return b.cars - a.cars;
+      if(b.customers.length !== a.customers.length) return b.customers.length - a.customers.length;
+      return a.name.localeCompare(b.name, "bn");
+    });
+    return order;
+  }
+  function groupField(){ return viewMode === "retailer" ? "retailer" : "mechanic"; }
+  function groupLabel(){ return viewMode === "retailer" ? "রিটেইলার" : "মেকানিক"; }
+  function groupIcon(){ return viewMode === "retailer" ? "🏪" : "🔧"; }
+  function renderGroupView(arr){
+    var field = groupField(), label = groupLabel(), icon = groupIcon();
+    var otherField = field === "mechanic" ? "retailer" : "mechanic";
+    var otherLabel = field === "mechanic" ? "রিটেইলার" : "মেকানিক";
+    currentGroups = buildGroups(arr, field);
+    var detail = null;
+    if(groupDetail && groupDetail.type === viewMode){
+      detail = currentGroups.filter(function(g){ return g.key === groupDetail.key; })[0] || null;
+      if(!detail) groupDetail = null;
+    }
+    if(!detail){
+      var named = currentGroups.filter(function(g){ return !g.blank; });
+      var blankG = currentGroups.filter(function(g){ return g.blank; })[0];
+      var totalCars = arr.reduce(function(s,c){ return s + (+c.cars || 0); }, 0);
+      $("groupTitle").textContent = icon + " " + label + " লিস্ট";
+      $("groupSummary").textContent = "মোট " + bn(named.length) + " জন " + label + " • " +
+        bn(arr.length) + " জন কাস্টমার • " + bn(totalCars) + "টি গাড়ি" +
+        (blankG ? " • " + bn(blankG.customers.length) + " জনের " + label + " দেওয়া হয়নি" : "");
+      $("groupBack").hidden = true;
+      $("groupExcel").hidden = true;
+      $("groupBody").innerHTML = '<div class="group-rows">' + currentGroups.map(function(g, i){
+        var meta = field === "mechanic"
+          ? bn(g.customers.length) + " জন কাস্টমার তাঁর কাছে কাজ করায়"
+          : bn(g.customers.length) + " জন মালিক/কাস্টমার তাঁর থেকে মাল কেনে";
+        return '<button class="group-row' + (g.blank ? " blank" : "") + '" data-group-idx="' + i + '">' +
+          '<span class="g-main"><span class="g-name">' + esc(g.name) + '</span><br>' +
+          '<span class="g-meta">' + meta + ' • মোট ' + bn(g.cars) + 'টি গাড়ি</span></span>' +
+          '<span class="g-cars"><span class="n">' + bn(g.cars) + '</span><br><span class="t">গাড়ি</span></span>' +
+          '<span class="g-chev" aria-hidden="true">›</span></button>';
+      }).join("") + '</div>';
+      $("groupFoot").textContent = "কোনো " + label + "-এর নামে চাপ দিলে তাঁর সব কাস্টমারের তালিকা, মোট কাস্টমার ও মোট গাড়ির হিসাব আর Excel download পাওয়া যাবে। মোট গাড়ি বেশি যাঁর, তিনি উপরে থাকবেন।";
+      return;
+    }
+    $("groupTitle").textContent = icon + " " + detail.name;
+    $("groupSummary").textContent = "মোট " + bn(detail.customers.length) +
+      " জন কাস্টমার • মোট " + bn(detail.cars) + "টি গাড়ি";
+    $("groupBack").hidden = false;
+    $("groupBack").textContent = "← " + label + " লিস্টে ফিরুন";
+    $("groupExcel").hidden = false;
+    $("groupBody").innerHTML =
+      '<div class="table-wrap"><table class="cust-table group-table"><thead><tr>' +
+      '<th class="serial">সিরিয়াল</th><th>কাস্টমার নাম</th><th>কন্টাক্ট</th>' +
+      '<th class="cars">গাড়ির সংখ্যা</th><th>এলাকা</th><th>' + otherLabel + '</th>' +
+      '</tr></thead><tbody>' +
+      detail.customers.map(function(c, i){
+        return '<tr data-row-id="' + c.id + '">' +
+          '<td class="serial">' + bn(i + 1) + '</td>' +
+          '<td><button class="row-name" data-act="detail" data-id="' + c.id + '">' + esc(c.name) + '</button>' +
+            (c.sample ? '<span class="tag">নমুনা</span>' : '') + '</td>' +
+          '<td><a class="phone-link" href="tel:' + esc(c.phone.replace(/[^\d+]/g,"")) + '">📞 ' + esc(bn(c.phone)) + '</a></td>' +
+          '<td class="cars">' + bn(c.cars || 0) + '</td>' +
+          '<td>' + esc(c.area || "—") + '</td>' +
+          '<td>' + esc(c[otherField] || "—") + '</td></tr>';
+      }).join("") +
+      '</tbody></table></div>';
+    $("groupFoot").textContent = "কোনো সারিতে চাপ দিলে সেই কাস্টমারের বিস্তারিত খুলবে। উপরের Excel Download বোতামে এই " +
+      label + "-এর কাস্টমার তালিকাটাই Excel ফাইল হিসেবে নামবে।";
+  }
+
+  /* ---------- render ---------- */
+  function followPill(c){
+    var st = followState(c), n = nextFollow(c);
+    if(st === "overdue") return '<span class="pill red">⚠ Follow-up বাকি — ' + esc(fmtDate(n)) + ' (' + esc(relDay(n)) + ')</span>';
+    if(st === "today") return '<span class="pill amber">আজ follow-up — ' + esc(fmtDate(n)) + '</span>';
+    if(st === "upcoming") return '<span class="pill green">Follow-up: ' + esc(fmtDate(n)) + ' (' + esc(relDay(n)) + ')</span>';
+    return '<span class="pill gray">Follow-up ঠিক করা নেই</span>';
+  }
+  function render(){
+    var totalCars = customers.reduce(function(s,c){ return s + (+c.cars || 0); }, 0);
+    var todayCount = customers.filter(function(c){ return followState(c) === "today"; }).length;
+    var overdueCount = customers.filter(function(c){ return followState(c) === "overdue"; }).length;
+    $("stCustomers").textContent = bn(customers.length);
+    $("stCars").textContent = bn(totalCars);
+    $("stToday").textContent = bn(todayCount);
+    $("stTodayBox").className = "stat" + (todayCount || overdueCount ? " alert" : "");
+
+    var ins;
+    if(!customers.length) ins = "প্রথম কাস্টমার যোগ করুন — তারপর থেকে follow-up-এর হিসাব এখানেই দেখা যাবে।";
+    else if(overdueCount && todayCount) ins = "<b>" + bn(overdueCount) + " জনের</b> follow-up পেরিয়ে গেছে, আর <b>" + bn(todayCount) + " জনকে</b> আজ কল করতে হবে।";
+    else if(overdueCount) ins = "<b>" + bn(overdueCount) + " জনের</b> follow-up পেরিয়ে গেছে — আগে তাঁদের কল করুন।";
+    else if(todayCount) ins = "আজ <b>" + bn(todayCount) + " জনকে</b> follow-up কল করতে হবে।";
+    else ins = "আজ কোনো follow-up বাকি নেই। সব ঠিকঠাক চলছে।";
+    $("insight").innerHTML = ins;
+
+    var counts = {
+      all: customers.length,
+      today: todayCount,
+      overdue: overdueCount,
+      big: customers.filter(function(c){ return (c.cars||0) >= 5; }).length
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cnt]"), function(el){
+      el.textContent = "(" + bn(counts[el.getAttribute("data-cnt")]) + ")";
+    });
+    $("clearSamples").hidden = !customers.some(function(c){ return c.sample; });
+
+    var arr = visibleCustomers();
+    var list = $("list");
+    $("viewCardBtn").classList.toggle("active", viewMode === "card");
+    $("viewCardBtn").setAttribute("aria-pressed", String(viewMode === "card"));
+    $("viewListBtn").classList.toggle("active", viewMode === "list");
+    $("viewListBtn").setAttribute("aria-pressed", String(viewMode === "list"));
+    $("viewMechanicBtn").classList.toggle("active", viewMode === "mechanic");
+    $("viewMechanicBtn").setAttribute("aria-pressed", String(viewMode === "mechanic"));
+    $("viewRetailerBtn").classList.toggle("active", viewMode === "retailer");
+    $("viewRetailerBtn").setAttribute("aria-pressed", String(viewMode === "retailer"));
+    if(!arr.length){
+      list.innerHTML = "";
+      $("listBody").innerHTML = "";
+      list.hidden = true;
+      $("listView").hidden = true;
+      $("groupView").hidden = true;
+      $("empty").hidden = false;
+      $("emptyText").innerHTML = customers.length
+        ? "এই খোঁজ / ফিল্টারে কোনো কাস্টমার পাওয়া যায়নি।<br>অন্য নাম বা নম্বর দিয়ে খুঁজে দেখুন।"
+        : "এখনো কোনো কাস্টমার নেই।<br>প্রথম কাস্টমারের নাম আর ফোন নম্বর যোগ করুন।";
+      return;
+    }
+    $("empty").hidden = true;
+    list.hidden = viewMode !== "card";
+    $("listView").hidden = viewMode !== "list";
+    $("groupView").hidden = !(viewMode === "mechanic" || viewMode === "retailer");
+    if(viewMode === "mechanic" || viewMode === "retailer") renderGroupView(arr);
+    var shownCars = arr.reduce(function(s,c){ return s + (+c.cars || 0); }, 0);
+    $("listSummary").textContent = "মোট " + bn(arr.length) + " জন কাস্টমার • " + bn(shownCars) + "টি গাড়ি";
+    $("listBody").innerHTML = arr.map(function(c, i){
+      return '<tr data-row-id="' + c.id + '">' +
+        '<td class="serial">' + bn(i + 1) + '</td>' +
+        '<td><button class="row-name" data-act="detail" data-id="' + c.id + '">' + esc(c.name) + '</button>' +
+          (c.sample ? '<span class="tag">নমুনা</span>' : '') + '</td>' +
+        '<td><a class="phone-link" href="tel:' + esc(c.phone.replace(/[^\d+]/g,"")) + '">📞 ' + esc(bn(c.phone)) + '</a></td>' +
+        '<td class="cars">' + bn(c.cars || 0) + '</td>' +
+        '<td>' + esc(c.area || "—") + '</td>' +
+        '<td>' + esc(c.mechanic || "—") + '</td>' +
+        '<td>' + esc(c.retailer || "—") + '</td>' +
+      '</tr>';
+    }).join("");
+    list.innerHTML = arr.map(function(c){
+      var l = lastContact(c);
+      var metaBits = [esc(bn(c.phone))];
+      if(c.area) metaBits.push(esc(c.area));
+      if(l) metaBits.push("শেষ কথা: " + esc(fmtDate(l.date)));
+      return '<article class="card' + (followState(c) === "overdue" ? " overdue" : "") + '">' +
+        '<div class="card-head">' +
+          '<div class="avatar" style="background:' + avatarColor(c.name) + '" aria-hidden="true">' + esc(c.name.trim().charAt(0) || "?") + '</div>' +
+          '<div class="card-title">' +
+            '<div class="name">' + esc(c.name) + (c.sample ? '<span class="tag">নমুনা</span>' : '') + '</div>' +
+            '<div class="meta">' + metaBits.join(" • ") + '</div>' +
+          '</div>' +
+          '<div class="car-badge"><div class="n">' + bn(c.cars || 0) + '</div><div class="t">গাড়ি</div></div>' +
+        '</div>' +
+        '<div class="summary">' + esc(summaryLine(c)) + '</div>' +
+        ((c.mechanic || c.retailer)
+          ? '<div class="mech-line">' +
+            (c.mechanic ? '🔧 মেকানিক: <b>' + esc(c.mechanic) + '</b>' : '') +
+            (c.mechanic && c.retailer ? '<br>' : '') +
+            (c.retailer ? '🏪 রিটেইলার: <b>' + esc(c.retailer) + '</b>' : '') +
+            '</div>'
+          : '') +
+        '<div class="pills">' + followPill(c) + '</div>' +
+        '<div class="actions">' +
+          '<a class="btn call" href="tel:' + esc(c.phone.replace(/[^\d+]/g,"")) + '">📞 কল করুন</a>' +
+          '<a class="btn wa" href="' + esc(waLink(c.phone)) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+          '<button class="btn" data-act="quick" data-id="' + c.id + '">✓ আজ কথা হয়েছে</button>' +
+          '<button class="btn primary" data-act="detail" data-id="' + c.id + '">বিস্তারিত ও ইতিহাস</button>' +
+          '<button class="btn edit" data-act="edit-customer" data-id="' + c.id + '">✏️ এডিট করুন</button>' +
+          '<button class="btn danger" data-act="delete-customer" data-id="' + c.id + '">🗑️ ডিলিট করুন</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  /* ---------- toast / confirm ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  function askConfirm(title, text, yesLabel, cb){
+    $("confirmTitle").textContent = title;
+    $("confirmText").textContent = text;
+    $("confirmYes").textContent = yesLabel;
+    confirmCallback = cb;
+    $("confirmOverlay").classList.add("open");
+  }
+  $("confirmNo").addEventListener("click", function(){
+    $("confirmOverlay").classList.remove("open"); confirmCallback = null;
+  });
+  $("confirmYes").addEventListener("click", function(){
+    $("confirmOverlay").classList.remove("open");
+    if(confirmCallback) confirmCallback();
+    confirmCallback = null;
+  });
+
+  /* ---------- overlays ---------- */
+  function openOverlay(id){ $(id).classList.add("open"); }
+  function closeOverlay(el){ el.classList.remove("open"); }
+  Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function(ov){
+    ov.addEventListener("click", function(e){ if(e.target === ov) closeOverlay(ov); });
+    Array.prototype.forEach.call(ov.querySelectorAll("[data-close]"), function(btn){
+      btn.addEventListener("click", function(){ closeOverlay(ov); });
+    });
+  });
+
+  /* ---------- customer form ---------- */
+  function openCustomerForm(c){
+    editingCustomerId = c ? c.id : null;
+    $("customerFormTitle").textContent = c ? "✏️ কাস্টমার এডিট করুন" : "নতুন কাস্টমার";
+    $("customerSave").textContent = c ? "বদল সংরক্ষণ করুন" : "সংরক্ষণ করুন";
+    $("fName").value = c ? c.name : "";
+    $("fPhone").value = c ? c.phone : "";
+    $("fCars").value = c ? (c.cars || 0) : 1;
+    $("fType").value = c ? (c.type || "") : "";
+    $("fArea").value = c ? (c.area || "") : "";
+    $("fMechanic").value = c ? (c.mechanic || "") : "";
+    $("fRetailer").value = c ? (c.retailer || "") : "";
+    $("fNote").value = c ? (c.note || "") : "";
+    $("customerErr").className = "err";
+    openOverlay("customerOverlay");
+    setTimeout(function(){ $("fName").focus(); }, 60);
+  }
+  $("customerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("fName").value.trim(), phone = $("fPhone").value.trim();
+    var err = $("customerErr");
+    if(!name || !phone){
+      err.textContent = "নাম আর ফোন নম্বর — দুটোই দিতে হবে।";
+      err.className = "err show"; return;
+    }
+    if(phone.replace(/\D/g,"").length < 6){
+      err.textContent = "ফোন নম্বরটা ঠিক মনে হচ্ছে না, আবার দেখুন।";
+      err.className = "err show"; return;
+    }
+    var data = {
+      name: name, phone: phone,
+      cars: Math.max(0, Math.min(999, parseInt($("fCars").value, 10) || 0)),
+      type: $("fType").value.trim(), area: $("fArea").value.trim(),
+      mechanic: $("fMechanic").value.trim(), retailer: $("fRetailer").value.trim(),
+      note: $("fNote").value.trim()
+    };
+    if(editingCustomerId){
+      var c = customers.filter(function(x){ return x.id === editingCustomerId; })[0];
+      if(c){ Object.assign(c, data); delete c.sample; }
+      toast("তথ্য বদলে সংরক্ষণ হয়েছে");
+    }else{
+      data.id = uid(); data.contacts = [];
+      customers.unshift(data);
+      toast(name + " যোগ হয়েছে");
+    }
+    save(); render();
+    closeOverlay($("customerOverlay"));
+    if(detailId) renderDetail();
+  });
+
+  /* ---------- detail ---------- */
+  function findCustomer(id){ return customers.filter(function(c){ return c.id === id; })[0]; }
+  function suggestedDays(c){ return (c.cars || 0) >= 5 ? 3 : 7; }
+  function renderDetail(){
+    var c = findCustomer(detailId);
+    if(!c){ closeOverlay($("detailOverlay")); return; }
+    $("detailName").innerHTML = esc(c.name) + (c.sample ? '<span class="tag">নমুনা</span>' : '');
+    var l = lastContact(c);
+    var info = '<div>' + esc(summaryLine(c)) + '</div>' +
+      '<div class="meta" style="margin-top:4px">ফোন: ' + esc(bn(c.phone)) +
+      (c.area ? ' • এলাকা: ' + esc(c.area) : '') +
+      (c.type ? ' • গাড়ি: ' + esc(c.type) : '') +
+      (l ? ' • শেষ কথা: ' + esc(fmtDate(l.date)) : '') + '</div>' +
+      '<div style="margin-top:8px;line-height:1.65">🔧 মেকানিক: <b>' + esc(c.mechanic || "—") + '</b><br>' +
+      '🏪 রিটেইলার: <b>' + esc(c.retailer || "—") + '</b></div>' +
+      (c.note ? '<div style="margin-top:6px">নোট: ' + esc(c.note) + '</div>' : '') +
+      '<div class="row">' +
+        '<a class="btn call" href="tel:' + esc(c.phone.replace(/[^\d+]/g,"")) + '">📞 কল করুন</a>' +
+        '<a class="btn wa" href="' + esc(waLink(c.phone)) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+      '</div>' +
+      '<div class="row">' +
+        '<button class="btn edit" data-act="edit-customer" data-id="' + c.id + '">✏️ এডিট করুন</button>' +
+        '<button class="btn danger" data-act="delete-customer" data-id="' + c.id + '">🗑️ ডিলিট করুন</button>' +
+      '</div>';
+    $("detailInfo").innerHTML = info;
+
+    var days = suggestedDays(c);
+    var st = followState(c);
+    var sug;
+    if(st === "overdue") sug = "⚠ এই কাস্টমারের follow-up পেরিয়ে গেছে — আজই কল করা ভালো। কথা হলে নিচে লিখে রাখুন, পরের follow-up নিজে থেকে বসে যাবে।";
+    else if((c.cars || 0) >= 5) sug = "বেশি গাড়ির কাস্টমার (" + bn(c.cars) + "টি) — ঘন follow-up ভালো। পরামর্শ: " + bn(days) + " দিন পর আবার যোগাযোগ করুন।";
+    else sug = "পরামর্শ: কথা হওয়ার " + bn(days) + " দিন পর follow-up করুন। নিচের বোতামে এক চাপেই তারিখ বসবে।";
+    $("suggestBox").textContent = sug;
+
+    var hist = sortedContacts(c);
+    $("historyList").innerHTML = hist.length ? hist.map(function(en){
+      var nextPill = "";
+      if(en.next){
+        var d = diffDays(todayISO(), en.next);
+        var cls = d < 0 ? "red" : d === 0 ? "amber" : "green";
+        nextPill = '<div class="next"><span class="pill ' + cls + '">পরবর্তী follow-up: ' + esc(fmtDate(en.next)) + ' (' + esc(relDay(en.next)) + ')</span></div>';
+      }
+      return '<div class="entry">' +
+        '<div class="when">' + esc(fmtDate(en.date)) + ' <span class="meta">(' + esc(relDay(en.date)) + ')</span></div>' +
+        (en.note ? '<div class="note">' + esc(en.note) + '</div>' : '') +
+        nextPill +
+        '<div class="row">' +
+          '<button class="btn" data-act="edit-contact" data-id="' + en.id + '">✎ বদলান</button>' +
+          '<button class="btn danger" data-act="delete-contact" data-id="' + en.id + '">মুছুন</button>' +
+        '</div></div>';
+    }).join("") : '<p class="meta">এখনো কোনো যোগাযোগ লেখা হয়নি। উপরে প্রথম যোগাযোগটা যোগ করুন।</p>';
+  }
+  function resetContactForm(c){
+    editingContactId = null;
+    $("contactFormTitle").textContent = "যোগাযোগ যোগ করুন";
+    $("contactSave").textContent = "যোগাযোগ সংরক্ষণ করুন";
+    $("contactCancelEdit").hidden = true;
+    $("cDate").value = todayISO();
+    $("cNext").value = addDays(todayISO(), suggestedDays(c));
+    $("cNote").value = "";
+    $("contactErr").className = "err";
+  }
+  function openDetail(id){
+    detailId = id;
+    var c = findCustomer(id); if(!c) return;
+    resetContactForm(c);
+    renderDetail();
+    openOverlay("detailOverlay");
+  }
+  $("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var c = findCustomer(detailId); if(!c) return;
+    var date = $("cDate").value || todayISO();
+    var note = $("cNote").value.trim();
+    var err = $("contactErr");
+    if(!note && !editingContactId){
+      err.textContent = "কী কথা হলো, এক লাইনে লিখে দিন — পরে মনে রাখতে সুবিধা হবে।";
+      err.className = "err show"; return;
+    }
+    var data = { date: date, note: note, next: $("cNext").value || "" };
+    if(editingContactId){
+      var en = (c.contacts || []).filter(function(x){ return x.id === editingContactId; })[0];
+      if(en) Object.assign(en, data);
+      toast("যোগাযোগ বদলে সংরক্ষণ হয়েছে");
+    }else{
+      data.id = uid();
+      c.contacts = c.contacts || [];
+      c.contacts.push(data);
+      toast("যোগাযোগ লেখা হয়েছে" + (data.next ? " — follow-up " + relDay(data.next) : ""));
+    }
+    save(); render(); resetContactForm(c); renderDetail();
+  });
+  $("contactCancelEdit").addEventListener("click", function(){
+    var c = findCustomer(detailId); if(c) resetContactForm(c);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-next-days]"), function(btn){
+    btn.addEventListener("click", function(){
+      var base = $("cDate").value || todayISO();
+      $("cNext").value = addDays(base, +btn.getAttribute("data-next-days"));
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-note-chip]"), function(btn){
+    btn.addEventListener("click", function(){
+      var ta = $("cNote"), chip = btn.getAttribute("data-note-chip");
+      ta.value = ta.value.trim() ? ta.value.trim() + ", " + chip : chip;
+      ta.focus();
+    });
+  });
+
+  /* ---------- list + detail actions (delegation) ---------- */
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+    if(!btn) return;
+    var act = btn.getAttribute("data-act"), id = btn.getAttribute("data-id");
+    if(act === "detail") openDetail(id);
+    else if(act === "quick"){
+      var c = findCustomer(id); if(!c) return;
+      c.contacts = c.contacts || [];
+      c.contacts.push({ id: uid(), date: todayISO(), note: "আজ কথা হয়েছে।",
+        next: addDays(todayISO(), suggestedDays(c)) });
+      save(); render();
+      toast(c.name + " — আজকের কথা লেখা হয়েছে, follow-up " + bn(suggestedDays(c)) + " দিন পর");
+    }
+    else if(act === "edit-customer"){
+      var cc = findCustomer(id || detailId); if(cc) openCustomerForm(cc);
+    }
+    else if(act === "delete-customer"){
+      var dc = findCustomer(id || detailId); if(!dc) return;
+      askConfirm("কাস্টমার ডিলিট করবেন?",
+        "“" + dc.name + "” (" + bn(dc.phone) + ")-এর সব তথ্য আর যোগাযোগের ইতিহাস মুছে যাবে। এটা ফিরিয়ে আনা যাবে না।",
+        "হ্যাঁ, ডিলিট করুন", function(){
+          customers = customers.filter(function(x){ return x.id !== dc.id; });
+          if(detailId === dc.id){ detailId = null; closeOverlay($("detailOverlay")); }
+          save(); render();
+          toast(dc.name + " ডিলিট করা হয়েছে");
+        });
+    }
+    else if(act === "edit-contact"){
+      var ec = findCustomer(detailId); if(!ec) return;
+      var en = (ec.contacts || []).filter(function(x){ return x.id === id; })[0];
+      if(!en) return;
+      editingContactId = id;
+      $("contactFormTitle").textContent = "যোগাযোগ বদলান";
+      $("contactSave").textContent = "বদল সংরক্ষণ করুন";
+      $("contactCancelEdit").hidden = false;
+      $("cDate").value = en.date; $("cNext").value = en.next || ""; $("cNote").value = en.note || "";
+      $("contactForm").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    else if(act === "delete-contact"){
+      var xc = findCustomer(detailId); if(!xc) return;
+      askConfirm("এই যোগাযোগ মুছবেন?", "এই তারিখের লেখাটা ইতিহাস থেকে মুছে যাবে।",
+        "হ্যাঁ, মুছে ফেলুন", function(){
+          xc.contacts = (xc.contacts || []).filter(function(x){ return x.id !== id; });
+          save(); render(); renderDetail();
+          toast("যোগাযোগ মুছে ফেলা হয়েছে");
+        });
+    }
+  });
+
+  /* ---------- toolbar ---------- */
+  $("search").addEventListener("input", function(){ query = this.value.trim(); render(); });
+  $("sort").addEventListener("change", function(){ sortBy = this.value; render(); });
+  $("filters").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-filter]") : null;
+    if(!btn) return;
+    filter = btn.getAttribute("data-filter");
+    Array.prototype.forEach.call(document.querySelectorAll("#filters .chip"), function(ch){
+      ch.classList.toggle("active", ch === btn);
+    });
+    render();
+  });
+  $("viewCardBtn").addEventListener("click", function(){ viewMode = "card"; groupDetail = null; render(); });
+  $("viewListBtn").addEventListener("click", function(){ viewMode = "list"; groupDetail = null; render(); });
+  $("viewMechanicBtn").addEventListener("click", function(){ viewMode = "mechanic"; groupDetail = null; render(); });
+  $("viewRetailerBtn").addEventListener("click", function(){ viewMode = "retailer"; groupDetail = null; render(); });
+  $("groupBack").addEventListener("click", function(){ groupDetail = null; render(); });
+  $("groupBody").addEventListener("click", function(e){
+    var gbtn = e.target.closest ? e.target.closest("[data-group-idx]") : null;
+    if(gbtn){
+      var g = currentGroups[+gbtn.getAttribute("data-group-idx")];
+      if(g){ groupDetail = { type: viewMode, key: g.key }; render(); }
+      return;
+    }
+    if(e.target.closest && e.target.closest("a,button")) return;
+    var tr = e.target.closest ? e.target.closest("tr[data-row-id]") : null;
+    if(tr) openDetail(tr.getAttribute("data-row-id"));
+  });
+  $("listBody").addEventListener("click", function(e){
+    if(e.target.closest && e.target.closest("a,button")) return; /* phone call / name button handle themselves */
+    var tr = e.target.closest ? e.target.closest("tr[data-row-id]") : null;
+    if(tr) openDetail(tr.getAttribute("data-row-id"));
+  });
+  $("fab").addEventListener("click", function(){ openCustomerForm(null); });
+  $("emptyAdd").addEventListener("click", function(){ openCustomerForm(null); });
+
+  /* ---------- export / import ---------- */
+  function download(filename, content, type){
+    var blob = new Blob([content], {type: type});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  $("exportJson").addEventListener("click", function(){
+    download("nitol-customer-backup-" + todayISO() + ".json",
+      JSON.stringify({ app:"nitol-customer", exportedAt:new Date().toISOString(), customers:customers }, null, 2),
+      "application/json");
+    toast("ব্যাকআপ ফাইল নামানো হয়েছে");
+  });
+  function csvCell(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+  $("exportCsv").addEventListener("click", function(){
+    var rows = [["নাম","ফোন নম্বর","গাড়ির সংখ্যা","গাড়ির ধরন/মডেল","ঠিকানা/এলাকা","মেকানিক","রিটেইলার","নোট","শেষ যোগাযোগ","পরবর্তী follow-up","শেষ কথার বিবরণ"]];
+    customers.forEach(function(c){
+      var l = lastContact(c);
+      rows.push([c.name, c.phone, c.cars || 0, c.type || "", c.area || "", c.mechanic || "", c.retailer || "", c.note || "",
+        l ? l.date : "", nextFollow(c), l ? (l.note || "") : ""]);
+    });
+    download("nitol-customer-list-" + todayISO() + ".csv",
+      "﻿" + rows.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n"),
+      "text/csv;charset=utf-8");
+    toast("CSV তালিকা নামানো হয়েছে");
+  });
+  $("excelDownload").addEventListener("click", function(){
+    var arr = visibleCustomers();
+    if(!arr.length){ toast("লিস্টে কোনো কাস্টমার নেই — Excel ফাইল বানানো যায়নি"); return; }
+    var rows = [["সিরিয়াল","কাস্টমার নাম","কন্টাক্ট","গাড়ির সংখ্যা","এলাকা","মেকানিক","রিটেইলার","শেষ যোগাযোগ","পরবর্তী follow-up"]];
+    arr.forEach(function(c, i){
+      var l = lastContact(c);
+      /* ="017…" keeps the leading zero when Excel opens the file */
+      var phoneCell = '="' + String(c.phone).replace(/"/g, "") + '"';
+      rows.push([i + 1, c.name, phoneCell, c.cars || 0, c.area || "", c.mechanic || "", c.retailer || "",
+        l ? l.date : "", nextFollow(c)]);
+    });
+    download("nitol-customer-list-" + todayISO() + ".csv",
+      "\uFEFF" + rows.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n"),
+      "text/csv;charset=utf-8");
+    toast("Excel ফাইল নামানো হয়েছে — " + bn(arr.length) + " জন কাস্টমার");
+  });
+  $("groupExcel").addEventListener("click", function(){
+    if(!groupDetail) return;
+    var field = groupField(), label = groupLabel();
+    var otherField = field === "mechanic" ? "retailer" : "mechanic";
+    var otherLabel = field === "mechanic" ? "রিটেইলার" : "মেকানিক";
+    var groups = buildGroups(visibleCustomers(), field);
+    var g = groups.filter(function(x){ return x.key === groupDetail.key; })[0];
+    if(!g || !g.customers.length){ toast("এই তালিকায় কোনো কাস্টমার নেই — Excel ফাইল বানানো যায়নি"); return; }
+    var rows = [[label, g.name], ["মোট কাস্টমার", g.customers.length], ["মোট গাড়ি", g.cars], [],
+      ["সিরিয়াল","কাস্টমার নাম","কন্টাক্ট","গাড়ির সংখ্যা","এলাকা",otherLabel,"শেষ যোগাযোগ","পরবর্তী follow-up"]];
+    g.customers.forEach(function(c, i){
+      var l = lastContact(c);
+      var phoneCell = '="' + String(c.phone).replace(/"/g, "") + '"';
+      rows.push([i + 1, c.name, phoneCell, c.cars || 0, c.area || "", c[otherField] || "",
+        l ? l.date : "", nextFollow(c)]);
+    });
+    download("nitol-" + field + "-list-" + todayISO() + ".csv",
+      "\uFEFF" + rows.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n"),
+      "text/csv;charset=utf-8");
+    toast("Excel ফাইল নামানো হয়েছে — " + g.name + ": " + bn(g.customers.length) + " জন কাস্টমার, " + bn(g.cars) + "টি গাড়ি");
+  });
+  $("importBtn").addEventListener("click", function(){ $("importFile").click(); });
+  $("importFile").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    this.value = "";
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var data;
+      try{ data = JSON.parse(String(reader.result)); }
+      catch(e){ toast("ফাইলটা পড়া যায়নি — ঠিক ব্যাকআপ ফাইল বেছে নিন"); return; }
+      var arr = Array.isArray(data) ? data : data.customers;
+      if(!Array.isArray(arr) || !arr.every(function(c){ return c && c.name && c.phone; })){
+        toast("এটা নিটল কাস্টমার (Nitol Customer)-এর ব্যাকআপ ফাইল মনে হচ্ছে না"); return;
+      }
+      askConfirm("ব্যাকআপ ফিরিয়ে আনবেন?",
+        "বর্তমান " + bn(customers.length) + " জন কাস্টমারের জায়গায় ব্যাকআপের " + bn(arr.length) + " জন বসবে।",
+        "হ্যাঁ, ফিরিয়ে আনুন", function(){
+          customers = arr.map(function(c){
+            return { id: c.id || uid(), name: String(c.name), phone: String(c.phone),
+              cars: +c.cars || 0, type: c.type || "", area: c.area || "", mechanic: c.mechanic || "", retailer: c.retailer || "", note: c.note || "",
+              sample: !!c.sample,
+              contacts: Array.isArray(c.contacts) ? c.contacts.map(function(en){
+                return { id: en.id || uid(), date: en.date || todayISO(), note: en.note || "", next: en.next || "" };
+              }) : [] };
+          });
+          save(); render();
+          toast("ব্যাকআপ ফিরিয়ে আনা হয়েছে — " + bn(customers.length) + " জন কাস্টমার");
+        });
+    };
+    reader.readAsText(file);
+  });
+  $("clearSamples").addEventListener("click", function(){
+    askConfirm("নমুনা কাস্টমার মুছবেন?",
+      "নমুনা হিসেবে দেওয়া কাস্টমারগুলো মুছে যাবে। আপনার নিজের যোগ করা কাস্টমার থাকবে।",
+      "হ্যাঁ, মুছে ফেলুন", function(){
+        customers = customers.filter(function(c){ return !c.sample; });
+        save(); render();
+        toast("নমুনা কাস্টমার মুছে ফেলা হয়েছে");
+      });
+  });
+
+  /* ---------- Google Drive Sync ---------- */
+  function timeMs(iso){ var t = Date.parse(iso || ""); return isNaN(t) ? 0 : t; }
+  function fmtSyncTime(iso){
+    if(!iso) return "কখনো নয়";
+    var d = new Date(iso);
+    try{
+      return d.toLocaleString("bn-BD", {day:"numeric", month:"long", hour:"numeric", minute:"2-digit"});
+    }catch(e){ return iso; }
+  }
+  function lastSyncSuffix(){
+    return syncMeta.lastSyncAt ? " শেষ sync: " + fmtSyncTime(syncMeta.lastSyncAt) + "।" : "";
+  }
+  function setSyncStatus(state, text){
+    var dot = $("syncDot");
+    dot.className = "sync-dot" + (state === "on" ? " on" : state === "busy" ? " busy" : state === "bad" ? " bad" : "");
+    $("syncStatusText").textContent = text;
+    $("googleConnect").hidden = googleConnected;
+    $("googleSyncNow").hidden = !googleConnected;
+    $("googleRestore").hidden = !googleConnected;
+    $("googleDisconnect").hidden = !googleConnected;
+  }
+  function markDisconnected(text){
+    googleConnected = false; googleToken = ""; googleTokenExpiry = 0;
+    setSyncStatus("bad", text + lastSyncSuffix());
+  }
+  function sanitizeCustomers(arr){
+    return arr.map(function(c){
+      return { id: c.id || uid(), name: String(c.name), phone: String(c.phone),
+        cars: +c.cars || 0, type: c.type || "", area: c.area || "", mechanic: c.mechanic || "", retailer: c.retailer || "", note: c.note || "",
+        sample: !!c.sample,
+        contacts: Array.isArray(c.contacts) ? c.contacts.map(function(en){
+          return { id: en.id || uid(), date: en.date || todayISO(), note: en.note || "", next: en.next || "" };
+        }) : [] };
+    });
+  }
+  function sameCustomers(a, b){
+    return JSON.stringify(sanitizeCustomers(a)) === JSON.stringify(sanitizeCustomers(b));
+  }
+  function scheduleAutoSync(){
+    if(!googleConnected || syncPaused || suppressAutoSync) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function(){ reconcileSync("auto"); }, 1800);
+  }
+  function loadGis(){
+    return new Promise(function(resolve, reject){
+      if(window.google && google.accounts && google.accounts.oauth2){ resolve(); return; }
+      var done = false;
+      var s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client";
+      s.async = true;
+      s.onload = function(){ if(!done){ done = true; resolve(); } };
+      s.onerror = function(){ if(!done){ done = true; reject(new Error("Google login-এর script লোড হয়নি — internet connection দেখুন।")); } };
+      document.head.appendChild(s);
+      setTimeout(function(){
+        if(!done && !(window.google && google.accounts && google.accounts.oauth2)){
+          done = true; reject(new Error("Google login লোড হতে দেরি হচ্ছে — internet দেখে আবার চেষ্টা করুন।"));
+        }
+      }, 15000);
+    });
+  }
+  function showSyncHelp(){
+    $("syncHelp").hidden = false;
+    $("syncHelpToggle").setAttribute("aria-expanded", "true");
+    $("syncHelp").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  async function connectGoogle(){
+    var clientId = $("googleClientId").value.trim();
+    if(!clientId){
+      setSyncStatus("bad", "আগে নিজের Google OAuth Client ID বসাতে হবে। নিচের নিয়ম দেখে Client ID বানিয়ে এখানে বসান, তারপর Connect করুন।");
+      showSyncHelp();
+      toast("আগে Google Client ID বসান");
+      return;
+    }
+    if(clientId.indexOf(".apps.googleusercontent.com") === -1){
+      setSyncStatus("bad", "Client ID-টা ঠিক মনে হচ্ছে না — এটি সাধারণত .apps.googleusercontent.com দিয়ে শেষ হয়। Google Cloud Console থেকে পুরোটা কপি করে বসান।");
+      showSyncHelp();
+      return;
+    }
+    try{ localStorage.setItem(CLIENT_ID_KEY, clientId); }catch(e){}
+    setSyncStatus("busy", "Google login খোলা হচ্ছে…");
+    try{
+      await loadGis();
+      var client = google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: "https://www.googleapis.com/auth/drive.appdata",
+        callback: async function(resp){
+          if(!resp || resp.error || !resp.access_token){
+            markDisconnected("Google login সম্পূর্ণ হয়নি" + (resp && resp.error ? " (" + resp.error + ")" : "") +
+              "। Authorized JavaScript origin ঠিক আছে কিনা দেখুন — APK WebView (file://) থেকে এই login চলবে না।");
+            return;
+          }
+          googleToken = resp.access_token;
+          googleTokenExpiry = Date.now() + ((+resp.expires_in || 3600) * 1000);
+          setSyncStatus("busy", "Google Drive-এর সাথে যোগাযোগ যাচাই করা হচ্ছে…");
+          try{
+            await findDriveFile(); /* only call it connected after a real Drive API success */
+            googleConnected = true;
+            syncPaused = false;
+            setSyncStatus("on", "Google Drive connect হয়েছে। তথ্য যাচাই করা হচ্ছে…" + lastSyncSuffix());
+            await reconcileSync("connect");
+          }catch(err){
+            markDisconnected("Google login হলেও Drive-এ পৌঁছানো যায়নি: " + err.message);
+          }
+        },
+        error_callback: function(err){
+          markDisconnected("Google login খোলা যায়নি" + (err && err.type ? " (" + err.type + ")" : "") +
+            "। Popup বন্ধ হয়ে গেলে আবার চেষ্টা করুন; APK WebView (file://) থেকে এই login চলবে না, নিচের backup বিকল্প ব্যবহার করুন।");
+        }
+      });
+      client.requestAccessToken({ prompt: "" });
+    }catch(err){
+      markDisconnected(err.message);
+    }
+  }
+  async function driveFetch(url, options){
+    if(!googleToken || Date.now() > googleTokenExpiry - 30000){
+      markDisconnected("Google session শেষ হয়ে গেছে — আবার Connect করুন, তাহলেই sync আবার চালু হবে।");
+      throw new Error("Google session শেষ");
+    }
+    options = options || {};
+    options.headers = Object.assign({}, options.headers || {}, { "Authorization": "Bearer " + googleToken });
+    var res;
+    try{ res = await fetch(url, options); }
+    catch(e){ throw new Error("internet-এ Google Drive-এ পৌঁছানো যায়নি"); }
+    if(res.status === 401){
+      markDisconnected("Google অনুমতি আর কার্যকর নেই — আবার Connect করুন।");
+      throw new Error("Google অনুমতি শেষ (401)");
+    }
+    if(!res.ok){
+      var detail = "";
+      try{ detail = (await res.text()).slice(0, 180); }catch(e){}
+      throw new Error("Drive API error " + res.status + (detail ? " — " + detail : ""));
+    }
+    return res;
+  }
+  async function findDriveFile(){
+    var q = encodeURIComponent("name='" + DRIVE_FILE_NAME + "' and trashed=false");
+    var url = "https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=" + q +
+      "&fields=" + encodeURIComponent("files(id,name,modifiedTime)") + "&pageSize=10";
+    var res = await driveFetch(url);
+    var data = await res.json();
+    var files = (data && data.files) || [];
+    return files.length ? files[0] : null;
+  }
+  async function fetchCloud(){
+    var file = await findDriveFile();
+    if(!file) return null;
+    var res = await driveFetch("https://www.googleapis.com/drive/v3/files/" +
+      encodeURIComponent(file.id) + "?alt=media");
+    var envelope = await res.json();
+    var arr = Array.isArray(envelope) ? envelope : envelope.customers;
+    if(!Array.isArray(arr) || !arr.every(function(c){ return c && c.name && c.phone; })){
+      throw new Error("Drive-এর ফাইলে ঠিকমতো কাস্টমারের তথ্য পাওয়া যায়নি");
+    }
+    return {
+      fileId: file.id,
+      customers: sanitizeCustomers(arr),
+      updatedAt: (!Array.isArray(envelope) && envelope.updatedAt) || file.modifiedTime || ""
+    };
+  }
+  function applyCloud(cloud){
+    customers = sanitizeCustomers(cloud.customers);
+    suppressAutoSync = true;
+    save();
+    suppressAutoSync = false;
+    syncMeta.fileId = cloud.fileId || syncMeta.fileId;
+    syncMeta.localUpdatedAt = cloud.updatedAt || new Date().toISOString();
+    syncMeta.baseUpdatedAt = syncMeta.localUpdatedAt;
+    syncMeta.lastSyncAt = new Date().toISOString();
+    persistSyncMeta();
+    render();
+    if(detailId) renderDetail();
+    setSyncStatus("on", "Google Drive connect আছে — Drive-এর তথ্য এই ফোনে আনা হয়েছে।" + lastSyncSuffix());
+  }
+  async function uploadToDrive(source){
+    if(!syncMeta.localUpdatedAt){
+      syncMeta.localUpdatedAt = new Date().toISOString();
+      persistSyncMeta();
+    }
+    var envelope = JSON.stringify({
+      app: "nitol-customer", version: 1,
+      updatedAt: syncMeta.localUpdatedAt, customers: customers
+    });
+    var boundary = "nitol_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    var metadata = syncMeta.fileId
+      ? { name: DRIVE_FILE_NAME, mimeType: "application/json" }
+      : { name: DRIVE_FILE_NAME, mimeType: "application/json", parents: ["appDataFolder"] };
+    var body = "--" + boundary + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" +
+      JSON.stringify(metadata) + "\r\n--" + boundary +
+      "\r\nContent-Type: application/json\r\n\r\n" + envelope + "\r\n--" + boundary + "--";
+    var url = syncMeta.fileId
+      ? "https://www.googleapis.com/upload/drive/v3/files/" + encodeURIComponent(syncMeta.fileId) +
+        "?uploadType=multipart&fields=id,name,modifiedTime"
+      : "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime";
+    var res = await driveFetch(url, {
+      method: syncMeta.fileId ? "PATCH" : "POST",
+      headers: { "Content-Type": "multipart/related; boundary=" + boundary },
+      body: body
+    });
+    var data = await res.json().catch(function(){ return {}; });
+    if(data && data.id) syncMeta.fileId = data.id;
+    syncMeta.baseUpdatedAt = syncMeta.localUpdatedAt;
+    syncMeta.lastSyncAt = new Date().toISOString();
+    persistSyncMeta();
+    setSyncStatus("on", "Google Drive connect আছে — সব তথ্য sync হয়েছে।" + lastSyncSuffix());
+    if(source === "manual" || source === "connect") toast("Google Drive-এ sync হয়েছে");
+  }
+  function showSyncConflict(cloud){
+    pendingCloud = cloud;
+    syncPaused = true;
+    $("conflictLocalInfo").textContent = bn(customers.length) + " জন কাস্টমার • শেষ বদল: " +
+      (syncMeta.localUpdatedAt ? fmtSyncTime(syncMeta.localUpdatedAt) : "জানা নেই");
+    $("conflictCloudInfo").textContent = bn(cloud.customers.length) + " জন কাস্টমার • শেষ বদল: " +
+      (cloud.updatedAt ? fmtSyncTime(cloud.updatedAt) : "জানা নেই");
+    setSyncStatus("bad", "এই ফোন ও Drive — দুই জায়গার তথ্যই বদলেছে। কোনটা রাখবেন বেছে নিন; ততক্ষণ auto-sync বন্ধ থাকবে।" + lastSyncSuffix());
+    openOverlay("syncConflictOverlay");
+  }
+  async function reconcileSync(source){
+    if(!googleConnected) return;
+    if(syncBusy){ syncQueued = true; return; }
+    if(syncPaused && source === "auto") return;
+    syncBusy = true;
+    setSyncStatus("busy", "Google Drive-এর সাথে sync হচ্ছে…" + lastSyncSuffix());
+    try{
+      var cloud = await fetchCloud();
+      if(!cloud){
+        syncMeta.fileId = "";
+        await uploadToDrive(source);
+      }else{
+        syncMeta.fileId = cloud.fileId;
+        persistSyncMeta();
+        if(sameCustomers(customers, cloud.customers)){
+          if(timeMs(cloud.updatedAt) > timeMs(syncMeta.localUpdatedAt)) syncMeta.localUpdatedAt = cloud.updatedAt;
+          syncMeta.baseUpdatedAt = cloud.updatedAt || syncMeta.localUpdatedAt;
+          syncMeta.lastSyncAt = new Date().toISOString();
+          persistSyncMeta();
+          setSyncStatus("on", "Google Drive connect আছে — দুই জায়গার তথ্যই এক আছে।" + lastSyncSuffix());
+          if(source === "manual" || source === "connect") toast("সব তথ্য ইতিমধ্যে sync আছে");
+        }else{
+          var localT = timeMs(syncMeta.localUpdatedAt);
+          var cloudT = timeMs(cloud.updatedAt);
+          var baseT = timeMs(syncMeta.baseUpdatedAt);
+          var localChanged = localT > baseT;
+          var cloudChanged = cloudT > baseT;
+          var localIsOnlySamples = customers.length === 0 || customers.every(function(c){ return c.sample; });
+          if(cloudT > localT && !localChanged && (localIsOnlySamples || baseT > 0)){
+            applyCloud(cloud);
+            toast("Drive থেকে আগের তথ্য ফিরিয়ে আনা হয়েছে — " + bn(customers.length) + " জন কাস্টমার");
+          }else if(localT > cloudT && !cloudChanged){
+            await uploadToDrive(source);
+          }else{
+            showSyncConflict(cloud);
+          }
+        }
+      }
+    }catch(err){
+      if(googleConnected) setSyncStatus("bad", "Sync হয়নি: " + err.message + "।" + lastSyncSuffix());
+    }finally{
+      syncBusy = false;
+      if(syncQueued){ syncQueued = false; scheduleAutoSync(); }
+    }
+  }
+  async function restoreFromDrive(){
+    if(!googleConnected || syncBusy) return;
+    syncBusy = true;
+    setSyncStatus("busy", "Google Drive থেকে তথ্য আনা হচ্ছে…");
+    try{
+      var cloud = await fetchCloud();
+      if(!cloud){
+        setSyncStatus("on", "Google Drive connect আছে, কিন্তু Drive-এ এখনো কোনো sync ফাইল নেই। “এখনই Sync করুন” চাপলে এই ফোনের তথ্য Drive-এ উঠবে।" + lastSyncSuffix());
+        toast("Drive-এ এখনো কোনো তথ্য নেই");
+      }else if(sameCustomers(customers, cloud.customers)){
+        syncMeta.lastSyncAt = new Date().toISOString(); persistSyncMeta();
+        setSyncStatus("on", "Google Drive connect আছে — Drive ও এই ফোনের তথ্য একই আছে।" + lastSyncSuffix());
+        toast("Drive-এর তথ্যই এই ফোনে আছে");
+      }else{
+        showSyncConflict(cloud);
+      }
+    }catch(err){
+      if(googleConnected) setSyncStatus("bad", "Drive থেকে আনা যায়নি: " + err.message + "।" + lastSyncSuffix());
+    }finally{ syncBusy = false; }
+  }
+
+  /* sync controls */
+  try{ $("googleClientId").value = localStorage.getItem(CLIENT_ID_KEY) || ""; }catch(e){}
+  $("googleClientId").addEventListener("input", function(){
+    try{ localStorage.setItem(CLIENT_ID_KEY, this.value.trim()); }catch(e){}
+  });
+  $("googleConnect").addEventListener("click", connectGoogle);
+  $("googleSyncNow").addEventListener("click", function(){ syncPaused = false; reconcileSync("manual"); });
+  $("googleRestore").addEventListener("click", restoreFromDrive);
+  $("googleDisconnect").addEventListener("click", function(){
+    var token = googleToken;
+    googleConnected = false; googleToken = ""; googleTokenExpiry = 0; syncPaused = false;
+    if(token && window.google && google.accounts && google.accounts.oauth2 && google.accounts.oauth2.revoke){
+      try{ google.accounts.oauth2.revoke(token, function(){}); }catch(e){}
+    }
+    setSyncStatus("off", "Google Drive disconnect করা হয়েছে। এই ফোনের তথ্য আগের মতোই আছে, Drive-এর কপিও মুছেনি।" + lastSyncSuffix());
+    toast("Google Drive disconnect হয়েছে");
+  });
+  $("syncHelpToggle").addEventListener("click", function(){
+    var help = $("syncHelp");
+    help.hidden = !help.hidden;
+    this.setAttribute("aria-expanded", String(!help.hidden));
+  });
+  $("conflictUseCloud").addEventListener("click", function(){
+    if(!pendingCloud) return;
+    var cloud = pendingCloud; pendingCloud = null; syncPaused = false;
+    closeOverlay($("syncConflictOverlay"));
+    applyCloud(cloud);
+    toast("Drive-এর তথ্য এই ফোনে আনা হয়েছে");
+  });
+  $("conflictUseLocal").addEventListener("click", async function(){
+    if(!pendingCloud) return;
+    syncMeta.fileId = pendingCloud.fileId || syncMeta.fileId;
+    pendingCloud = null; syncPaused = false;
+    syncMeta.localUpdatedAt = new Date().toISOString();
+    persistSyncMeta();
+    closeOverlay($("syncConflictOverlay"));
+    setSyncStatus("busy", "এই ফোনের তথ্য Google Drive-এ পাঠানো হচ্ছে…");
+    try{ await uploadToDrive("manual"); }
+    catch(err){ if(googleConnected) setSyncStatus("bad", "Drive-এ পাঠানো যায়নি: " + err.message + "।" + lastSyncSuffix()); }
+  });
+  $("conflictCancel").addEventListener("click", function(){
+    closeOverlay($("syncConflictOverlay"));
+    setSyncStatus("bad", "সিদ্ধান্ত বাকি আছে — auto-sync বন্ধ রাখা হয়েছে যাতে কোনো তথ্য হারিয়ে না যায়। ঠিক করতে “এখনই Sync করুন” চাপুন।" + lastSyncSuffix());
+  });
+  $("shareToDrive").addEventListener("click", async function(){
+    var filename = "nitol-customer-backup-" + todayISO() + ".json";
+    var content = JSON.stringify({ app:"nitol-customer", exportedAt:new Date().toISOString(), customers:customers }, null, 2);
+    try{
+      var file = new File([content], filename, { type:"application/json" });
+      if(navigator.canShare && navigator.canShare({ files:[file] })){
+        await navigator.share({ files:[file], title:"Nitol Customer backup",
+          text:"Nitol Customer-এর backup — Google Drive-এ সংরক্ষণ করুন" });
+        toast("Share sheet থেকে Google Drive বেছে নিন");
+        return;
+      }
+      throw new Error("share-not-available");
+    }catch(err){
+      if(err && err.name === "AbortError") return;
+      download(filename, content, "application/json");
+      toast("Backup ফাইল নামানো হয়েছে — এবার Google Drive app-এ গিয়ে ফাইলটা upload করে রাখুন");
+    }
+  });
+  setSyncStatus("off", "Google Drive এখনো connect করা হয়নি। Client ID বসিয়ে Connect করলে sync চালু হবে।" + lastSyncSuffix());
+
+  render();
+})();
+</script>
+</body>
+</html>
